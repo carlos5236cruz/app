@@ -1,0 +1,6 @@
+{
+    "name": "tec-pk/info-cel-assistec",
+    "require": {
+        "dompdf/dompdf": "^2.0"
+    }
+}
