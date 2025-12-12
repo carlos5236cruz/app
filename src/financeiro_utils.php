@@ -14,11 +14,15 @@ function resumo_financeiro(PDO $pdo, ?string $inicio = null, ?string $fim = null
     $pagamentos = $pdo->prepare("SELECT SUM(valor) FROM pagamentos");
     $pagamentos->execute();
 
+    $totalReceitas = (float)$receita->fetchColumn();
+    $totalGastos = (float)$gastos->fetchColumn();
+    $totalPagamentos = (float)$pagamentos->fetchColumn();
+
     return [
-        'receitas' => (float)$receita->fetchColumn(),
-        'gastos' => (float)$gastos->fetchColumn(),
-        'lucro' => (float)$receita->fetchColumn() - (float)$gastos->fetchColumn(),
-        'pagamentos' => (float)$pagamentos->fetchColumn(),
+        'receitas' => $totalReceitas,
+        'gastos' => $totalGastos,
+        'lucro' => $totalReceitas - $totalGastos,
+        'pagamentos' => $totalPagamentos,
     ];
 }
 ?>
